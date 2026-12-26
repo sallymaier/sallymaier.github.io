@@ -25,15 +25,16 @@
   .obit .survived b{color:#332B22;font-weight:500}
   .obit .service{text-align:center;font-family:ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.06em;color:#8C5A34;text-transform:uppercase;margin:34px 0 0;line-height:1.9}
   .obit-rule{width:60px;height:1px;background:rgba(51,43,34,.3);margin:40px auto 0}
-  .grid{padding:30px 26px 40px;column-count:4;column-gap:14px}
-  @media (max-width:1100px){.grid{column-count:3}}
-  @media (max-width:720px){.grid{column-count:2;column-gap:10px}}
-  @media (max-width:420px){.grid{column-count:1}}
-  .card{break-inside:avoid;margin:0 0 16px;background:#fff;padding:8px 8px 22px;border:1px solid rgba(51,43,34,.14);
-    box-shadow:0 1px 2px rgba(51,43,34,.12),0 12px 22px -14px rgba(51,43,34,.4);position:relative;box-sizing:border-box;
-    display:flex;align-items:center;justify-content:center;cursor:pointer}
+  /* Rows read left to right; each card grows by its photo's shape, so a row shares one height */
+  .grid{--row:270px;padding:30px 26px 40px;display:flex;flex-wrap:wrap;gap:16px 14px}
+  .grid::after{content:"";flex:1000 0 0}
+  @media (max-width:1100px){.grid{--row:230px}}
+  @media (max-width:720px){.grid{--row:170px;gap:16px 10px}}
+  @media (max-width:420px){.grid{--row:150px}}
+  .card{flex:var(--r) 1 calc(var(--r)*var(--row));min-width:0;background:#fff;padding:8px 8px 22px;border:1px solid rgba(51,43,34,.14);
+    box-shadow:0 1px 2px rgba(51,43,34,.12),0 12px 22px -14px rgba(51,43,34,.4);position:relative;box-sizing:content-box;cursor:pointer}
   .card .tape{position:absolute;top:-8px;left:50%;transform:translateX(-50%) rotate(-2deg);width:34px;height:14px;background:rgba(140,90,52,.35)}
-  .card img{width:100%;display:block}
+  .card img{width:100%;height:auto;aspect-ratio:var(--r);object-fit:cover;display:block}
   .foot{padding:26px 32px 52px;text-align:center;border-top:1px solid rgba(51,43,34,.16)}
   .foot p{font-family:'Newsreader',serif;font-style:italic;color:#4a4030;font-size:.95rem;margin:0}
   .lb{position:fixed;inset:0;z-index:100;background:rgba(22,20,17,.94);display:none;align-items:center;justify-content:center;cursor:zoom-out}
@@ -94,6 +95,8 @@
   ORDER.push(139, 140);
   for (var n = 34; n <= 138; n++) ORDER.push(n);
   var TOTAL = ORDER.length;
+  // Width divided by height of p001, p002 and so on, so rows are laid out before the photos load.
+  var RATIO = [0.699, 0.693, 0.717, 0.631, 0.671, 0.719, 0.746, 0.63, 0.694, 0.747, 0.69, 0.683, 1.7, 0.881, 1.186, 1.389, 0.749, 1.423, 1.261, 0.676, 0.701, 0.75, 0.773, 1.261, 0.724, 1.37, 1.331, 0.761, 1.606, 0.667, 0.744, 0.833, 1.294, 0.713, 1.499, 1.005, 0.679, 0.71, 1.333, 0.62, 1.491, 1.423, 1.515, 1.333, 0.756, 1.502, 1.373, 1.499, 1.435, 1.22, 0.677, 0.674, 0.737, 1.474, 1.48, 1.477, 0.687, 1.461, 1.461, 1.518, 1.518, 1.589, 1.333, 0.671, 1.367, 1.209, 1.316, 1.333, 1.339, 1.333, 1.333, 1.333, 0.62, 1.333, 1.0, 1.333, 1.333, 1.333, 1.499, 1.7, 0.75, 0.8, 1.333, 0.62, 1.502, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 1.333, 1.7, 0.75, 0.75, 0.75, 0.844, 0.667, 1.499, 1.499, 0.696, 1.333, 0.75, 0.62, 0.62, 0.75, 0.62, 0.62, 1.471, 1.471, 1.471, 1.471, 1.333, 0.75, 0.75, 0.75, 0.75, 1.333, 0.75, 0.75, 1.333, 1.333, 1.383, 1.333, 0.753, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 1.333, 0.75, 0.75, 1.333, 0.75, 0.75, 0.718, 1.269];
 
   function pad(n){ return String(n).padStart(3,'0'); }
   function tilt(idx){
@@ -109,6 +112,7 @@
     var card = document.createElement('div');
     card.className = 'card';
     card.style.transform = tilt(idx);
+    card.style.setProperty('--r', RATIO[i - 1]);
 
     var tape = document.createElement('div');
     tape.className = 'tape';
@@ -117,19 +121,6 @@
     img.src = src;
     img.alt = 'Photograph ' + (pos + 1) + ' of ' + TOTAL + ' from the life of Donald Maier';
     img.loading = 'lazy';
-
-    // Frame each card to the photo's own aspect ratio, whatever it is,
-    // rather than assuming a fixed orientation.
-    img.addEventListener('load', function(theCard, theImg){
-      return function(){
-        var ratio = theImg.naturalWidth / theImg.naturalHeight;
-        var ratioClamped = Math.max(0.62, Math.min(1.7, ratio));
-        theCard.style.aspectRatio = ratioClamped;
-        theImg.style.width = '100%';
-        theImg.style.height = '100%';
-        theImg.style.objectFit = 'cover';
-      };
-    }(card, img));
 
     card.appendChild(tape);
     card.appendChild(img);
