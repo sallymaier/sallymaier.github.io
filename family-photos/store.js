@@ -23,6 +23,7 @@ window.familyStore = {
   uploads: () => all(() => sb.from("uploads").select("id,created_at,author,original,preview,file_name,about,taken,people").order("created_at", { ascending: false }).order("id")),
   captions: () => all(() => sb.from("captions").select("id,created_at,photo_id,upload_id,author,body").order("created_at").order("id")),
   links,
+  download: async (bucket, path, name) => ok(await sb.storage.from(bucket).createSignedUrl(path, 3600, { download: name })).signedUrl,
   putFile: async (path, blob, type) => { once(await sb.storage.from("family-uploads").upload(path, new Blob([blob], { type }), { contentType: type })) },
   addUpload: async row => { once(await sb.from("uploads").insert(row)) },
   addCaption: async row => { once(await sb.from("captions").insert(row)) },

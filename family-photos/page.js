@@ -37,7 +37,7 @@ const drawCaps = e => {
 };
 const show = async i => {
   at = (i + now.length) % now.length; const e = now[at], im = $('di');
-  im.alt = e.title; im.removeAttribute('src'); im.hidden = false; $('dn').textContent = ''; $('dt').textContent = e.title; $('ct').value = keep.get('draft' + e.key, ''); $('cerr').textContent = '';
+  im.alt = e.title; im.removeAttribute('src'); im.hidden = false; $('dn').textContent = ''; $('dt').textContent = e.title; $('ct').value = keep.get('draft' + e.key, ''); $('cerr').textContent = $('serr').textContent = '';
   $('dl').innerHTML = [['Number', e.family ? '' : e.id], ['Date', e.date], ['People', e.people.join(', ')], ['Not named', e.others], ['On the front', e.front], ['On the back', e.back], ['Added by', e.author]].filter(r => r[1]).map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('') + (e.has_hand ? '<dt>Handwriting on the back</dt><dd><img class="hw" id="hw" alt="The handwriting"></dd>' : '') + (e.family && mine[e.id] ? `<dd><button type="button" class="x" data-k="upload" data-r="${esc(e.id)}">Remove this photo</button></dd>` : '');
   drawCaps(e);
   const [b, s] = small(e), big = e.family ? e.preview : `l/${pad(e.id)}.jpg`, hw = e.has_hand ? `h/${pad(e.id)}.jpg` : '';
@@ -68,6 +68,13 @@ $('prev').onclick = () => show(at - 1); $('next').onclick = () => show(at + 1); 
 $('d').onkeydown = v => { if (v.target.matches('textarea')) return; if (v.key === 'ArrowLeft') show(at - 1); if (v.key === 'ArrowRight') show(at + 1) };
 $('f').onsubmit = v => v.preventDefault(); $('f').oninput = draw;
 $('jump').onclick = v => { const a = v.target.closest('a'); if (a) { v.preventDefault(); $(a.hash.slice(1)).scrollIntoView() } };
+$('save').onclick = async () => {
+  const e = now[at], b = $('save'); b.disabled = true; $('serr').textContent = '';
+  const file = (e.family ? `${e.title.slice(0, 80)}.${e.original.split('.').pop()}` : `Maier family ${pad(e.id)} ${e.title}.jpg`).replace(/[\\/:*?"<>|\n]/g, '');
+  try { const a = document.createElement('a'); a.href = await S.download(e.family ? 'family-uploads' : 'full', e.family ? e.original : `f/${pad(e.id)}.jpg`, file); a.click() }
+  catch (x) { console.error(x); $('serr').textContent = 'The download didn\'t start. Try again.' }
+  b.disabled = false;
+};
 $('ct').oninput = () => keep.set('draft' + now[at].key, $('ct').value);
 const own = (id, key) => { mine[id] = key; keep.set('familyMine', mine) };
 
