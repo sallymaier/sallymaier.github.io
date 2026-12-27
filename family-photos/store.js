@@ -22,6 +22,7 @@ window.familyStore = {
   photos: () => all(() => sb.from("photos").select("*").order("sort").order("id")),
   uploads: () => all(() => sb.from("uploads").select("id,created_at,author,original,preview,file_name,about,taken,people").order("created_at", { ascending: false }).order("id")),
   captions: () => all(() => sb.from("captions").select("id,created_at,photo_id,upload_id,author,body").order("created_at").order("id")),
+  names: () => all(() => sb.from("face_names").select("id,created_at,photo_id,upload_id,face,x,y,author,name").order("created_at").order("id")),
   links,
   // Full-size photos live in Dropbox; this asks for a short-lived link to one.
   original: async (kind, ref) => {
@@ -32,6 +33,7 @@ window.familyStore = {
   putFile: async (path, blob, type) => { once(await sb.storage.from("family-uploads").upload(path, new Blob([blob], { type }), { contentType: type })) },
   addUpload: async row => { once(await sb.from("uploads").insert(row)) },
   addCaption: async row => { once(await sb.from("captions").insert(row)) },
+  addName: async row => { once(await sb.from("face_names").insert(row)) },
   remove: async (kind, entry, key) => ok(await sb.rpc("remove_mine", { kind, entry, key })),
 };
 }

@@ -39,7 +39,14 @@ dialog{border:0;padding:0;width:min(1080px,100vw);max-width:none;max-height:100d
 dialog::backdrop{background:#000c}
 .in{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
 .big{background:var(--proof);color:#ddd;display:grid;place-items:center;min-height:300px;padding:14px}
-.big img{width:auto;height:min(78dvh,680px);max-width:100%;object-fit:contain}
+.big{position:relative}.big img{width:auto;height:min(78dvh,680px);max-width:100%;object-fit:contain}
+#fx{position:absolute;cursor:crosshair}
+#fx button{all:unset;position:absolute;box-sizing:border-box;border:2px dashed #fff;border-radius:50%;box-shadow:0 0 0 1.5px #000b,inset 0 0 0 1.5px #000b;cursor:pointer}
+#fx button.sm{border-width:1.5px;box-shadow:0 0 0 1px #000b}#fx button.ok{border-style:solid}#fx button.on{border:4px solid #ff6b7d}#fx button:focus-visible{outline:3px solid #ff6b7d;outline-offset:3px}
+#tag{padding:16px 20px;border-bottom:3px solid var(--ink)}#tag p{margin:0}#tag label{margin-top:0}
+.face{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:start}
+.crop{width:104px;height:104px;background:var(--proof) no-repeat}
+.said1{margin:0 0 10px;overflow-wrap:anywhere}.said1 small{color:var(--dim);font-size:14px}
 .txt{padding:20px}h3{font-size:24px;line-height:1.15;margin:0 0 12px;font-weight:800}h4{font-size:18px;margin:26px 0 6px;padding-top:14px;border-top:3px solid var(--ink)}
 dl{margin:0;overflow-wrap:anywhere}dt{font-weight:800;font-size:14px;margin-top:10px}dd{margin:0}
 .hw{display:block;max-width:100%;height:auto;margin-top:6px}
@@ -50,21 +57,21 @@ nav{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}nav .b:last-child{mar
 .pick img,.pick .no{width:120px;height:120px;object-fit:contain;background:var(--proof);color:#ddd;display:grid;place-items:center;font-size:13px;text-align:center}
 .pick label:first-child{margin-top:0}.row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 footer{margin-top:50px;padding-top:18px;padding-bottom:50px;color:var(--dim)}
-@media(max-width:700px){#f{grid-template-columns:1fr 1fr}#f input{grid-column:1/-1}#m ul{grid-template-columns:1fr 1fr}.pic{height:160px}.pic img{max-height:144px}.in{grid-template-columns:1fr}.big img{height:46dvh}.pick{grid-template-columns:80px 1fr}.pick img,.pick .no{width:80px;height:80px}}
+@media(max-width:700px){#f{grid-template-columns:1fr 1fr}#f input{grid-column:1/-1}#m ul{grid-template-columns:1fr 1fr}.pic{height:160px}.pic img{max-height:144px}.in{grid-template-columns:1fr}.face{grid-template-columns:72px 1fr}.crop{width:72px;height:72px}.big img{height:46dvh}.pick{grid-template-columns:80px 1fr}.pick img,.pick .no{width:80px;height:80px}}
 </style></head><body>
 <form id="gate" hidden><h1>Maier family photos</h1><p>This page is for family. Enter the password you were given, and your name so we know who wrote each caption.</p>
 <label>Family password<input id="pw" type="password" autocomplete="current-password" required></label>
 <label>Your name<input id="nm" autocomplete="name" maxlength="80" required></label>
 <button class="b go">Open the photos</button><p class="err" id="gerr" role="alert"></p></form>
 <div id="app" hidden>
-<header><div class="top"><div><h1>Maier family photos</h1><p>Open any photo to add what you remember: who is in it, where it was, or when. You can add your own photos too.</p></div><button class="b go" id="addb">Add photos</button></div>
+<header><div class="top"><div><h1>Maier family photos</h1><p>Open any photo to add what you remember. Tap a face to say who it is, or write a caption about where it was or when. You can add your own photos too.</p></div><button class="b go" id="addb">Add photos</button></div>
 <form id="f"><input id="q" type="search" aria-label="Search" placeholder="Search names, places, captions, numbers" autocomplete="off">
 <select id="who" aria-label="Person"><option value="">Everyone</option></select>
-<select id="need" aria-label="Show"><option value="">All photos</option><option value="names">Someone still to name</option><option value="date">Date is a guess</option><option value="said">Has family captions</option><option value="fam">Added by family</option><option value="hand">Handwriting on the back</option></select></form></header>
+<select id="need" aria-label="Show"><option value="">All photos</option><option value="names">Someone still to name</option><option value="date">Date is a guess</option><option value="said">Has family captions or names</option><option value="fam">Added by family</option><option value="hand">Handwriting on the back</option></select></form></header>
 <div class="bar"><div><span id="count" aria-live="polite"></span><span id="jump" style="display:contents"></span></div></div>
 <main id="m"></main>
 <footer>"About" marks an estimated date. You are signed in as <b id="me"></b>. <button class="x" id="out">Sign out</button></footer></div>
-<dialog id="d" aria-label="Photo details"><div class="in"><div class="big"><img id="di" alt=""><span id="dn"></span></div><div class="txt"><nav><button class="b" id="prev">Previous</button><button class="b" id="next">Next</button><button class="b" id="shut">Close</button></nav><h3 id="dt"></h3><dl id="dl"></dl>
+<dialog id="d" aria-label="Photo details"><div class="in"><div><div class="big"><img id="di" alt=""><span id="dn"></span><div id="fx"></div></div><div id="tag"></div></div><datalist id="known"></datalist><div class="txt"><nav><button class="b" id="prev">Previous</button><button class="b" id="next">Next</button><button class="b" id="shut">Close</button></nav><h3 id="dt"></h3><dl id="dl"></dl>
 <div class="row"><button type="button" class="b" id="save">Download full size</button></div><p class="err" id="serr" role="alert"></p>
 <h4>Family captions</h4><div id="caps"></div>
 <form id="cf"><label>Add a caption<textarea id="ct" maxlength="2000" required></textarea></label><div class="row"><button class="b go">Save caption</button></div><p class="err" id="cerr" role="alert"></p></form></div></div></dialog>
