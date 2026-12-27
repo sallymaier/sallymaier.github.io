@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Maier family photos</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131313);--ink:light-dark(#141414,#f2f2f0);--dim:light-dark(#595959,#adadad);--proof:light-dark(#141414,#000);--red:light-dark(#c4122f,#ff6b7d);--on:light-dark(#fff,#131313)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Libre Franklin",Arial,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1400px;margin:auto;padding:0 max(16px,3vw)}
+header{padding-top:28px}
+#addb{margin-bottom:14px}
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:start}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 10px;text-wrap:balance}
+p{max-width:66ch}header p{margin:0 0 18px;color:var(--dim)}
+input,select,textarea{width:100%;min-height:48px;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:0;padding:10px 12px}
+textarea{min-height:92px;resize:vertical}
+label{display:block;font-weight:600;margin-top:14px}label input,label textarea{margin-top:4px;font-weight:400}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.b{font:600 16px "Libre Franklin",Arial,sans-serif;min-height:48px;padding:0 16px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.b.go{background:var(--ink);color:var(--on)}.b:disabled{opacity:.5;cursor:default}
+.x{font:inherit;font-size:15px;background:none;border:0;padding:8px 0;min-height:40px;color:var(--red);text-decoration:underline;cursor:pointer}
+#gate{max-width:440px;margin:12vh auto 0;padding:0 20px}#gate .b{margin-top:18px;width:100%}
+.err{color:var(--red);font-weight:600}
+#f{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:3px solid var(--ink);margin-top:16px}
+.bar div{max-width:1400px;margin:auto;padding:0 max(16px,3vw);display:flex;gap:4px;overflow-x:auto;align-items:center}
+.bar a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;padding:11px 10px;min-height:44px}
+#count{flex:none;font-weight:800;color:var(--red);padding-right:10px}
+section{scroll-margin-top:52px}h2{font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1;margin:34px 0 14px}
+#m ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:22px 14px}
+li{content-visibility:auto;contain-intrinsic-size:auto 330px}
+li button{all:unset;display:block;width:100%;cursor:pointer}li button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.pic{display:grid;place-items:center;height:200px;background:var(--proof);color:#ddd;padding:8px;text-align:center;font-size:14px}
+.pic img{max-width:100%;max-height:184px;display:block}
+.when{display:flex;justify-content:space-between;gap:8px;font-weight:800;margin-top:7px}.when i{font-style:normal;color:var(--red)}
+li span{display:block;font-size:15px;overflow-wrap:anywhere}li .who{color:var(--dim)}li .said{color:var(--red);font-weight:600}
+dialog{border:0;padding:0;width:min(1080px,100vw);max-width:none;max-height:100dvh;background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#000c}
+.in{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.big{background:var(--proof);color:#ddd;display:grid;place-items:center;min-height:300px;padding:14px}
+.big img{width:auto;height:min(78dvh,680px);max-width:100%;object-fit:contain}
+.txt{padding:20px}h3{font-size:24px;line-height:1.15;margin:0 0 12px;font-weight:800}h4{font-size:18px;margin:26px 0 6px;padding-top:14px;border-top:3px solid var(--ink)}
+dl{margin:0;overflow-wrap:anywhere}dt{font-weight:800;font-size:14px;margin-top:10px}dd{margin:0}
+.hw{display:block;max-width:100%;height:auto;margin-top:6px}
+nav{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}nav .b:last-child{margin-left:auto}
+.cap{margin:0 0 14px;overflow-wrap:anywhere}.cap p{margin:0;white-space:pre-wrap}.cap small{color:var(--dim);font-size:14px}
+#add{width:min(720px,100vw)}#add .txt{padding:24px}
+.pick{display:grid;grid-template-columns:120px 1fr;gap:16px;border-top:3px solid var(--ink);padding:16px 0;margin-top:18px}
+.pick img,.pick .no{width:120px;height:120px;object-fit:contain;background:var(--proof);color:#ddd;display:grid;place-items:center;font-size:13px;text-align:center}
+.pick label:first-child{margin-top:0}.row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+footer{margin-top:50px;padding-top:18px;padding-bottom:50px;color:var(--dim)}
+@media(max-width:700px){#f{grid-template-columns:1fr 1fr}#f input{grid-column:1/-1}#m ul{grid-template-columns:1fr 1fr}.pic{height:160px}.pic img{max-height:144px}.in{grid-template-columns:1fr}.big img{height:46dvh}.pick{grid-template-columns:80px 1fr}.pick img,.pick .no{width:80px;height:80px}}
+</style></head><body>
+<form id="gate" hidden><h1>Maier family photos</h1><p>This page is for family. Enter the password you were given, and your name so we know who wrote each caption.</p>
+<label>Family password<input id="pw" type="password" autocomplete="current-password" required></label>
+<label>Your name<input id="nm" autocomplete="name" maxlength="80" required></label>
+<button class="b go">Open the photos</button><p class="err" id="gerr" role="alert"></p></form>
+<div id="app" hidden>
+<header><div class="top"><div><h1>Maier family photos</h1><p>Open any photo to add what you remember: who is in it, where it was, or when. You can add your own photos too.</p></div><button class="b go" id="addb">Add photos</button></div>
+<form id="f"><input id="q" type="search" aria-label="Search" placeholder="Search names, places, captions, numbers" autocomplete="off">
+<select id="who" aria-label="Person"><option value="">Everyone</option></select>
+<select id="need" aria-label="Show"><option value="">All photos</option><option value="names">Someone still to name</option><option value="date">Date is a guess</option><option value="said">Has family captions</option><option value="fam">Added by family</option><option value="hand">Handwriting on the back</option></select></form></header>
+<div class="bar"><div><span id="count" aria-live="polite"></span><span id="jump" style="display:contents"></span></div></div>
+<main id="m"></main>
+<footer>"About" marks an estimated date. You are signed in as <b id="me"></b>. <button class="x" id="out">Sign out</button></footer></div>
+<dialog id="d" aria-label="Photo details"><div class="in"><div class="big"><img id="di" alt=""><span id="dn"></span></div><div class="txt"><nav><button class="b" id="prev">Previous</button><button class="b" id="next">Next</button><button class="b" id="shut">Close</button></nav><h3 id="dt"></h3><dl id="dl"></dl>
+<h4>Family captions</h4><div id="caps"></div>
+<form id="cf"><label>Add a caption<textarea id="ct" maxlength="2000" required></textarea></label><div class="row"><button class="b go">Save caption</button></div><p class="err" id="cerr" role="alert"></p></form></div></div></dialog>
+<dialog id="add" aria-label="Add photos"><form class="txt" id="af"><h3>Add photos</h3><p>Choose one or more photos. Everything except the photo itself is optional.</p>
+<label>Photos<input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/tiff" multiple></label>
+<div id="picks"></div><div class="row"><button class="b go" id="send" disabled>Add to the family photos</button><button type="button" class="b" id="ashut">Close</button></div><p class="err" id="aerr" role="alert"></p></form></dialog>
+<script src="config.js"></script><script src="supabase.js"></script><script src="store.js"></script><script src="page.js"></script>
+</body></html>
