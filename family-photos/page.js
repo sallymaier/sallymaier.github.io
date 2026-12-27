@@ -69,11 +69,12 @@ $('d').onkeydown = v => { if (v.target.matches('textarea')) return; if (v.key ==
 $('f').onsubmit = v => v.preventDefault(); $('f').oninput = draw;
 $('jump').onclick = v => { const a = v.target.closest('a'); if (a) { v.preventDefault(); $(a.hash.slice(1)).scrollIntoView() } };
 $('save').onclick = async () => {
-  const e = now[at], b = $('save'); b.disabled = true; $('serr').textContent = '';
-  const file = (e.family ? `${e.title.slice(0, 80)}.${e.original.split('.').pop()}` : `Maier family ${pad(e.id)} ${e.title}.jpg`).replace(/[\\/:*?"<>|\n]/g, '');
-  try { const a = document.createElement('a'); a.href = await S.download(e.family ? 'family-uploads' : 'full', e.family ? e.original : `f/${pad(e.id)}.jpg`, file); a.click() }
-  catch (x) { console.error(x); $('serr').textContent = 'The download didn\'t start. Try again.' }
-  b.disabled = false;
+  const e = now[at], b = $('save'); b.disabled = true; b.textContent = 'Getting the photo'; $('serr').textContent = '';
+  try {
+    const { url, name: file } = await S.original(e.family ? 'family' : 'catalog', e.family ? e.id : pad(e.id)), r = await fetch(url); if (!r.ok) throw new Error('Download ' + r.status);
+    const a = document.createElement('a'), u = URL.createObjectURL(await r.blob()); a.href = u; a.download = file; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+  } catch (x) { console.error(x); $('serr').textContent = 'The download didn\'t work. Try again.' }
+  b.disabled = false; b.textContent = 'Download full size';
 };
 $('ct').oninput = () => keep.set('draft' + now[at].key, $('ct').value);
 const own = (id, key) => { mine[id] = key; keep.set('familyMine', mine) };

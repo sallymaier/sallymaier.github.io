@@ -23,7 +23,12 @@ window.familyStore = {
   uploads: () => all(() => sb.from("uploads").select("id,created_at,author,original,preview,file_name,about,taken,people").order("created_at", { ascending: false }).order("id")),
   captions: () => all(() => sb.from("captions").select("id,created_at,photo_id,upload_id,author,body").order("created_at").order("id")),
   links,
-  download: async (bucket, path, name) => ok(await sb.storage.from(bucket).createSignedUrl(path, 3600, { download: name })).signedUrl,
+  // Full-size photos live in Dropbox; this asks for a short-lived link to one.
+  original: async (kind, ref) => {
+    const { data } = await sb.auth.getSession(), r = await fetch(`${c.url}/functions/v1/dropbox-backup/file?kind=${kind}&ref=${encodeURIComponent(ref)}`, { headers: { apikey: c.key, Authorization: `Bearer ${data.session.access_token}` } });
+    if (!r.ok) throw new Error("No link: " + r.status);
+    return r.json();
+  },
   putFile: async (path, blob, type) => { once(await sb.storage.from("family-uploads").upload(path, new Blob([blob], { type }), { contentType: type })) },
   addUpload: async row => { once(await sb.from("uploads").insert(row)) },
   addCaption: async row => { once(await sb.from("captions").insert(row)) },
