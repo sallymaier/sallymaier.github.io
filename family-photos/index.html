@@ -71,5 +71,6 @@ footer{margin-top:50px;padding-top:18px;padding-bottom:50px;color:var(--dim)}
 <dialog id="add" aria-label="Add photos"><form class="txt" id="af"><h3>Add photos</h3><p>Choose one or more photos. Everything except the photo itself is optional.</p>
 <label>Photos<input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/tiff" multiple></label>
 <div id="picks"></div><div class="row"><button class="b go" id="send" disabled>Add to the family photos</button><button type="button" class="b" id="ashut">Close</button></div><p class="err" id="aerr" role="alert"></p></form></dialog>
+<script>if (location.protocol === "http:" && location.hostname !== "localhost") location.protocol = "https:"</script>
 <script src="config.js"></script><script src="supabase.js"></script><script src="store.js"></script><script src="page.js"></script>
 </body></html>
