@@ -5,7 +5,7 @@ const keep = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k))
 let all = [], now = [], at = 0, name = keep.get('familyName', ''), mine = keep.get('familyMine', {}), caps = {}, tags = {}, spot = null, rings = keep.get('familyRings', true), urls = {}, busy = false;
 const pad = n => String(n).padStart(3, '0'), day = t => new Date(t).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
 const plain = /^(The dog|A dog|Other passengers|Other guests|A server|A dealer|Guests)$/;
-const tests = { names: e => e.others && !plain.test(e.others), date: e => /^About|early/.test(e.date), said: e => caps[e.key]?.length || tags[e.key]?.length, fam: e => e.family, hand: e => e.has_hand };
+const tests = { names: e => e.others && !plain.test(e.others), date: e => /^About|early/.test(e.date), said: e => caps[e.key]?.length || tags[e.key]?.length, fam: e => e.family, hand: e => e.has_hand, guess: e => e.guess };
 const need = async (bucket, paths) => { // Links last 6 hours; ask again after 5.
   const old = Date.now() - 18e6, miss = [...new Set(paths)].filter(p => p && !(urls[bucket + p]?.t > old));
   if (miss.length) { const got = await S.links(bucket, miss); for (const p in got) urls[bucket + p] = { u: got[p], t: Date.now() } }
@@ -65,7 +65,7 @@ const show = async i => {
   spot = null;
   at = (i + now.length) % now.length; const e = now[at], im = $('di');
   im.alt = e.title; im.removeAttribute('src'); im.hidden = false; $('dn').textContent = ''; $('dt').textContent = e.title; $('ct').value = keep.get('draft' + e.key, ''); $('cerr').textContent = $('serr').textContent = '';
-  $('dl').innerHTML = [['Number', e.family ? '' : e.id], ['Date', e.date], ['People', e.people.join(', ')], ['Not named', e.others], ['On the front', e.front], ['On the back', e.back], ['Added by', e.author]].filter(r => r[1]).map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('') + (e.has_hand ? '<dt>Handwriting on the back</dt><dd><img class="hw" id="hw" alt="The handwriting"></dd>' : '') + (e.family && mine[e.id] ? `<dd><button type="button" class="x" data-k="upload" data-r="${esc(e.id)}">Remove this photo</button></dd>` : '');
+  $('dl').innerHTML = [['Number', e.family ? '' : e.id], ['Date', e.date], ['People', e.people.join(', ')], ['Not named', e.others], ['Not confirmed', e.guess && 'Some details here, such as a name, place or occasion, are a best guess. If you know, please add it.'], ['On the front', e.front], ['On the back', e.back], ['Added by', e.author]].filter(r => r[1]).map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('') + (e.has_hand ? '<dt>Handwriting on the back</dt><dd><img class="hw" id="hw" alt="The handwriting"></dd>' : '') + (e.family && mine[e.id] ? `<dd><button type="button" class="x" data-k="upload" data-r="${esc(e.id)}">Remove this photo</button></dd>` : '');
   drawCaps(e); $('fx').hidden = $('tag').hidden = true;
   const [b, s] = small(e), big = e.family ? e.preview : `l/${pad(e.id)}.jpg`, hw = e.has_hand ? `h/${pad(e.id)}.jpg` : '';
   if (!s) { im.hidden = true; $('dn').textContent = 'Preview coming soon' }
