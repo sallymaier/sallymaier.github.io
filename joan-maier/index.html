@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In Loving Memory of Joan Elizabeth Maier &middot; 1933&ndash;2026</title>
+<meta name="description" content="A photographic tribute to Joan Elizabeth Maier (1933&ndash;2026).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root{color-scheme:light;--ink:#2d3d59;--blue:#38568a;--line:#cdd6e0;--paper:#fcfaf5}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Newsreader',Georgia,serif}
+  .head,.wall{background:#e2eaf0 url(images/wallpaper.jpg) center 0/600px}
+  .head{padding:52px 20px}
+  .plaque{max-width:560px;margin:0 auto;padding:38px 24px 36px;text-align:center;background:var(--paper);box-shadow:inset 0 0 0 8px var(--paper),inset 0 0 0 9px #b9c6d6,0 10px 30px -12px rgba(45,61,89,.4)}
+  .head h1{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(2rem,6vw,2.8rem);line-height:1.1;margin:0;color:var(--blue);text-wrap:balance}
+  .head .dates{font-size:1.1rem;font-style:italic;margin:.7rem 0 0}
+  .portrait-frame{position:relative;width:250px;height:308px;margin:0 auto 26px;filter:drop-shadow(0 8px 9px rgba(45,50,60,.35))}
+  .portrait-frame::after{content:"";position:absolute;inset:0;background:url(images/frame-oval.webp) 0 0/100% 100%}
+  .portrait{position:absolute;inset:26px;width:calc(100% - 52px);height:calc(100% - 52px);border-radius:50%;object-fit:cover;object-position:45% 50%}
+  .paper{position:relative;overflow:hidden}
+  .paper::before,.paper::after{content:"";position:absolute;width:min(23vw,330px);background:0 0/100% no-repeat;opacity:.72}
+  .paper::before{left:-34px;top:26px;aspect-ratio:424/448;background-image:url(images/roses.webp)}
+  .paper::after{right:-34px;bottom:40px;aspect-ratio:384/408;background-image:url(images/lilacs.webp)}
+  .obit{max-width:640px;margin:0 auto;padding:54px 24px;position:relative;z-index:1}
+  .obit p{font-size:1.1rem;line-height:1.72;margin:0 0 20px}
+  .obit p.pull{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:1.5rem;color:var(--blue);text-align:center;line-height:1.4;margin:34px 0;padding-top:178px;background:url(images/lilacs.webp) center 0/160px no-repeat;text-wrap:balance}
+  .obit .survived{border-top:1px solid var(--line);margin-top:30px;padding-top:26px}
+  .obit .survived p{font-size:1.04rem}
+  .obit .survived b{font-weight:600}
+  .obit .service{text-align:center;font-size:1.08rem;line-height:1.65;margin:0;padding:28px 18px 0}
+  .survived + .service{margin-top:34px;border-top:1px solid var(--line)}
+  .obit .service a{color:var(--blue)}
+  .wall{padding:44px 28px 26px}
+  /* Rows read left to right; each photo grows by its own shape, so a row shares one height */
+  .grid{--row:260px;--tall:400px;max-width:1500px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:32px 30px}
+  .grid::after{content:"";flex:1000 0 0}
+  @media (max-width:1100px){.grid{--row:240px;gap:28px 24px}}
+  @media (max-width:760px){.grid{--row:170px;gap:18px 14px}.wall{padding:30px 14px 14px}}
+  @media (max-width:420px){.grid{--row:150px}.grid .frame{max-width:none}}
+  @media (max-width:1000px){.paper::after{display:none}.paper::before{left:50%;top:22px;width:190px;transform:translateX(-50%)}.obit{padding-top:236px}}
+
+  /* Vintage frames: carved gold, white and silver, with an ivory mat around the whole photo */
+  .frame{--w:24px;display:block;margin:0;padding:0;cursor:zoom-in;font:inherit;background:none;
+    border:var(--w) solid #c8a662;border-image:url(images/frame-gold-leaf.webp) 78 round;box-shadow:0 2px 3px rgba(45,50,60,.3),0 12px 16px -6px rgba(45,50,60,.42)}
+  .frame.gold2{border-image-source:url(images/frame-gold-shell.webp)}
+  .frame.white{border-color:#ece8de;border-image-source:url(images/frame-white-shell.webp)}
+  .frame.white2{border-color:#ece8de;border-image-source:url(images/frame-white-leaf.webp)}
+  .frame.silver{border-color:#babbba;border-image-source:url(images/frame-silver-leaf.webp)}
+  .frame.silver2{border-color:#babbba;border-image-source:url(images/frame-silver-shell.webp)}
+  .grid .frame{box-sizing:content-box;min-width:0;max-width:calc(var(--r)*var(--tall));flex:var(--r) 1 calc(var(--r)*var(--row))}
+  .frame .mat{display:block;padding:10px;background:#fbf8ef;box-shadow:inset 0 3px 5px rgba(45,40,30,.35),inset 1px 0 3px rgba(45,40,30,.2)}
+  .frame img{display:block;width:100%;height:auto;box-shadow:0 0 0 1px rgba(90,80,60,.28)}
+  .frame:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  @media (max-width:760px){.frame{--w:17px}.frame .mat{padding:6px}}
+  /* Enlarged view: a row of full-screen slides that swipes sideways */
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(34,44,62,.95);display:none}
+  .lb.open{display:block}
+  .track{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
+  .track::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;scroll-snap-stop:always}
+  .slide .frame{--w:30px;--p:12px;flex:none;width:auto;margin:0;padding:var(--p);background:#fbf8ef;cursor:default;box-shadow:0 24px 60px -10px rgba(0,0,0,.6)}
+  .slide img{width:min(calc(96vw - 2*(var(--w) + var(--p))),calc((92vh - 2*(var(--w) + var(--p)))*var(--r)),var(--max));height:auto}
+  .lb button{position:absolute;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:rgba(252,250,245,.92);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+  .lb button[hidden]{display:none}
+  .lb button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .lb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #close{top:max(14px,env(safe-area-inset-top));right:14px}
+  #prev,#next{top:50%;margin-top:-26px}
+  #prev{left:14px}
+  #next{right:14px}
+  @media (max-width:760px){.slide .frame{--w:20px;--p:8px}}
+  @media (hover:none){#prev,#next{display:none}}
+</style>
+</head>
+<body>
+<div class="head"><div class="plaque">
+  <div class="portrait-frame"><img class="portrait" src="images/portrait.jpg" alt="Portrait of Joan Elizabeth Maier"></div>
+  <h1>Joan Elizabeth Maier</h1>
+  <p class="dates">November 19, 1933 &ndash; December 20, 2026</p>
+</div></div>
+<div class="paper"><div class="obit">
+
+  <p>Joan was born on November 19, 1933 in Perth Amboy, New Jersey and passed away peacefully on December 20, 2026. She was the daughter of Joseph Vollmann and Aranka Slezak Vollmann. She attended Perth Amboy schools and recalled walking to School Number 8 on Barracks Street which was about a half hour walk from her home on Court Avenue where she lived with her parents, her three sisters (Alice (Honey), Aranka (Babe), and Carol), and her brother, Joseph.</p>
+
+  <p>Joan graduated from Perth Amboy High School where she was a baton twirler, a violinist, and a member of the National Honor Society.</p>
+
+  <p>Joan had several jobs. One was as a receptionist, aide, and bookkeeper at the office of a local doctor. She worked longest for what was then the Perth Amboy Evening News as a financial manager. She also was always ready to lend a hand at the Vollmann&rsquo;s florist which was owned by her father and was adjacent to the street where she grew up.</p>
+
+  <p>Joan married Donald B. Maier on June 12, 1955. They celebrated 71 anniversaries until the time of his death on July 7, 2026.</p>
+
+  <p>Joan, along with her beloved husband, Don, enjoyed caring for their four children, Don Jr., Joy, Jane, and Alison. They relished the time they spent together with their eight grandchildren and their seven great-grandchildren.</p>
+
+  <p>While raising her children, Joan was active in their schools, serving several times as the President of the PTA and also as the President of the PTA President&rsquo;s Council.</p>
+
+  <p>The church was always an important part of Joan&rsquo;s life and she, Don, and their children, regularly attended both services and related activities. They were members of the First Presbyterian Church of Woodbridge, New Jersey for 30 years. Later, they moved to West Windsor, New Jersey and became members of the Dutch Neck Presbyterian Church, where both remained active members into their 90&rsquo;s.</p>
+
+  <p class="pull">Joan was the master of all things gardening.</p>
+
+  <p>The taste of her tomatoes was unrivaled and her beautiful flower gardens unmatched. This probably stemmed, in part, from her time in the florist shop with her family, from whom she no doubt inherited her green thumb. She, along with Don, also lovingly tended the flower beds at Dutch Neck Church and assured a lovely walkway on the way to services.</p>
+
+  <p>Joan also loved to host family parties and to lavish gifts and food upon her beloved family. Holidays, whether traditional, special occasion, or spontaneous family picnic, were never catered but were rather prepared by her loving hands with the help of family.</p>
+
+  <p>The same goes true for family vacations when the kids were young. Meals were prepared at the campsite, which happened frequently on weekends, and on longer trips as well. The young family camped through much of the US and many places in Canada. With the grandchildren, Myrtle Beach became a favorite family camping spot.</p>
+
+  <p>Later, cruising replaced camping with Joan and Don completing over 50 cruises and visiting countries all over the world.</p>
+
+  <div class="survived">
+    <p style="margin-bottom:14px">Joan is survived by her children, <b>Donald B. Maier Jr.</b>, <b>Joy Maier Whipple</b> (Bill), <b>Jane Spetalnick</b> (Noel), and <b>Alison Maier</b> (Deanna Hershey); her grandchildren, <b>Sally Maier</b>, <b>Paul Maier</b> (Andrea Claussen), <b>Laura Whipple McClammer</b> (Jamie), <b>Robert Whipple</b> (Sara DeSimine), <b>William Whipple</b>, <b>Ralph Spetalnick</b> (Heather), <b>Chloe Spetalnick</b> (Brian Hunt), and <b>Sam Spetalnick</b> (Kate Keough); and her seven great-grandchildren. She also leaves behind her brother, <b>Joseph</b>; her sister-in-law, <b>Barbara Maier</b>; her brother-in-law, <b>Philip McKittrick</b>; and many nieces and nephews.</p>
+    <p style="margin-bottom:0">Her memory will be cherished by all.</p>
+  </div>
+
+  <p class="service">A celebration of life service will be held<br>at 11:00 a.m. on Tuesday, December 29, 2026<br>at Dutch Neck Presbyterian Church<br>154 South Mill Road, West Windsor, NJ 08550<br>Visiting hour begins at 10:00 a.m. in the Sanctuary<br>Interment follows at 12:15 p.m. at the church cemetery</p>
+
+  <p class="service">In lieu of flowers, memorial donations may be made to<br>&ldquo;Wills, Memorials and Special Gifts Fund&rdquo;, Dutch Neck Presbyterian Church<br>(address as above or at <a href="https://dutchneckpresbyterian.com">dutchneckpresbyterian.com</a>)</p>
+</div></div>
+
+<div class="wall"><div class="grid" id="grid"></div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photographs of Joan">
+  <div class="track" id="track"></div>
+  <button type="button" id="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" id="next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button type="button" id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+
+<script>
+(function(){
+  var ORDER = ["a869d2edaa", "c779dfaf99", "1b1342468c", "6062e780bb", "769a498eb5", "2a15861acf", "20d9423155", "894abb8279", "b0e1e86c68", "c11d920e3f", "35421c0785", "6dc7e2aee8", "2c189d0a3d", "4a576bf4c9", "0dac0e3bed", "33cdbaa827", "a4c9d9d948", "bf9eda17da", "10e09d98c8", "51cdacbfe5", "5344b78f51", "1545511746", "80f4b05064", "cae95cd864", "085b69f07b", "46bd11d15b", "6a18621ed6", "573faeb7cc", "ae8ca9c711", "a475b89594", "fe26048599", "e111af4b18", "0fb00b13f4", "125dcf0211", "6c6eb25a63", "fe19b6baf4", "0d1506a751", "86f9a6fd2a", "af9e99fb6f", "9138e18b42", "0e6a2ba311", "cd2d3a4857", "ef6f1b5986", "57bc7cbcaa", "2c4985c172", "9da62012b1", "c1ca6831a1", "09ba4c6b15", "2701ac4de1", "3e2e018c21", "b46c2371e5", "5b92f1979c", "e90626ef47", "ddb77971fa", "215eb201ca", "785f274c1d", "10c22031fa", "e182881c89", "cce12c9472", "e935ba53a9", "61f4e0049d", "25f853af42", "6a013f2086", "e4a9550b02", "0653c6b764", "678336b0cb", "b3abe261d9", "4bd4cce5f2", "27667e07cd", "5ee6dda5cf", "9e07caa77b", "3c9e1818b3", "f16bbaefde", "c33841c118", "00369c36d3", "09c6874b11", "b85216beda", "7791e37faa", "43b69644a3", "30f5c6bf14", "ab39dcb094", "f76b64fbdb", "cc83fd3150", "79c7063d11", "5ba664cfaf", "2bdc2c97e7", "f5e1533e32", "294a352927", "751853ad7a", "723c8b4f64", "b2a4ebaa35", "c19a257964", "7feddd1b2a", "cde21fe2eb", "4c597dbc84", "88739956c0", "8249d80e45", "5236ea3123", "e661291a17", "ef23ed33ea", "60466208d5", "20a6763ee9", "4f49c4b813", "143083dd6c", "a02576b6a3", "5c4a80ff9b", "8fd7658b30", "a6830ec61b", "3035839de1", "3c7e81fa72", "202e488d63", "194eb23d12", "3abc6b49d4", "1bde63a0d9", "ad6aa2ec95", "dc081060eb", "481aad008f", "441b308d06", "4a8681e3a2", "b2c7a6eaba", "67e7c71954", "1165bc4109", "c70a17d343", "206747f729", "06a6aa4ab6", "4cb2469c4a", "372ee56512", "6d301bc53e", "d4269384eb", "598eb5e48d", "8b2f9a9711", "91d4a08cfc", "ab2a5e804a", "28092cc549", "5fb4b7098d", "8179577d14", "c72fb0e33f", "fca57dba59", "89ef66634e", "7816597936", "f23fa443a7", "2521e04613", "4b1c38db71", "6ea637216f", "d992ad4739", "27353e1cb5", "b53bff2df5", "739515f207", "fde4f34eee", "442e49afc9", "66dca206d1", "311bcc51e4", "5fca6bcfbf", "c9243f0cd4", "3d8856e3e0", "f6bb29006a", "ef3002c7c1", "8c7bf5f909", "ececc70c28", "afa72d7e24", "02c6655a69", "40a5144379", "b808157b38", "44dd791fad", "b15fa22f74", "4f0f877ce2", "39915fae85", "22ee11d06c", "c7f3efae0b", "5373d6f590", "239b70944a", "cc846958c1", "42a4011836", "e444381736", "d6ea55f4a8", "8a3b1e7cce", "82a43b79cb", "fdeba2c5dc", "eaa5e76f03", "1edb8b4a2c", "93e6882516", "a389d79f06", "1b9a873961", "86bbd6d4a6", "afd42e47bc", "9c61d227e7", "bd2794e792", "e191107671", "b557bb9a61", "96a49b59c7", "beb85d1044", "744a4ff780", "0e12023dd3", "5f42a14506", "d0e94b7a26", "340d7c289f", "94f4229f9c", "3a1e1fc107", "573d750200", "7ef2091826", "71925355e2", "63182109c1", "1e9a4300b3", "1dd4787c30", "4faf2204d2", "2a58b0e9ae", "bc9a988d51", "2fd754b5ba", "f36b5802d5", "782bbc39a2", "822532cf15", "e6abd45d72", "5959578547", "a914f35516", "2268d50e6a", "ef3265f8fa", "c35edfd133", "2c2c549b54", "e71cc5807c", "68c179e229", "dfa9e0278f", "c501a72ece", "507ac2d669", "3b9713410a", "9a76683107", "0b0f9c0158", "92251c8a90", "08a8eb6f6f", "9b7a78e9ae", "1303887e0b", "6cd4d7c330", "d21d0a460d"];
+  var ALT = {"a869d2edaa": "The Vollmann family with Daisy the cow", "c779dfaf99": "Joan in first grade", "1b1342468c": "The Vollmann family", "6062e780bb": "The Vollmann family", "769a498eb5": "Joan as a young woman", "2a15861acf": "High school yearbook: Joan Vollmann, portrait and write-up", "20d9423155": "High school yearbook: the Twirlers, kneeling", "894abb8279": "High school yearbook: the Twirlers on stage", "b0e1e86c68": "High school orchestra string section", "c11d920e3f": "High school yearbook: home nursing class", "35421c0785": "Joan and Don on the rocks", "6dc7e2aee8": "Joan and Don in the woods", "2c189d0a3d": "Joan and Don beside the car", "4a576bf4c9": "Joan and Don by the stairs", "0dac0e3bed": "Joan and Don dressed up", "33cdbaa827": "Joan and Don at a party", "a4c9d9d948": "Joan and Donald, arm in arm", "bf9eda17da": "Wedding portrait", "10e09d98c8": "Studio wedding portrait of Joan and Don", "51cdacbfe5": "Hand-colored wedding portrait of Joan and Don", "5344b78f51": "Joan at the mirror before the wedding", "1545511746": "Joan putting on her garter before the wedding", "80f4b05064": "Joan having her veil fastened before the wedding", "cae95cd864": "Joan in her wedding gown and veil", "085b69f07b": "Joan coming down the stairs in her wedding gown", "573faeb7cc": "Joan with the bridesmaids and flower girls", "ae8ca9c711": "Joan and the wedding party on the steps outside", "fe26048599": "The wedding ceremony seen from the pews", "e111af4b18": "Joan and Don exchanging rings at their wedding", "0fb00b13f4": "Joan and Don walking up the aisle after the ceremony", "125dcf0211": "Joan and Don at the altar with the whole wedding party", "6c6eb25a63": "Joan and Don with the wedding party on the church steps", "fe19b6baf4": "Perth Amboy Evening News: Joan Vollmann Is Wed To Donald B. Maier", "0d1506a751": "Dancing at the wedding", "86f9a6fd2a": "Wedding day with both sets of parents", "0e6a2ba311": "At the wedding table", "cd2d3a4857": "Joan and Don cutting the wedding cake", "ef6f1b5986": "Joan feeding Don a bite of wedding cake", "57bc7cbcaa": "Joan and Don kissing by the wedding cake", "2c4985c172": "Joan and Don waving goodbye by the car", "9da62012b1": "Joan with parrots", "c1ca6831a1": "Boat ride at Silver Springs, Florida", "09ba4c6b15": "Christmas at home", "2701ac4de1": "Friends on the lawn", "3e2e018c21": "Joan with her brother, sisters and mother", "b46c2371e5": "Around the kitchen counter", "5b92f1979c": "Family Christmas", "215eb201ca": "Joan and Don at a restaurant", "785f274c1d": "Joan with her children", "10c22031fa": "Choosing a Christmas tree", "e182881c89": "Sitting by the pool", "cce12c9472": "Joan and Don", "e935ba53a9": "Joan and Don in formal dress", "61f4e0049d": "Family group at a banquet table", "25f853af42": "Holding the babies", "5ee6dda5cf": "The motor home", "9e07caa77b": "Splashing in the wading pool", "3c9e1818b3": "Joan by the pool", "f16bbaefde": "Joan at the campsite", "c33841c118": "Reading in the shade", "00369c36d3": "Joan outdoors", "09c6874b11": "Dinner in the dining room", "b85216beda": "At a Snoopy birthday party", "7791e37faa": "Joan and Don with Snoopy", "30f5c6bf14": "Joan and Don with a graduate", "f76b64fbdb": "Joan at an outdoor restaurant", "cc83fd3150": "Joan and Don with two children", "79c7063d11": "Joan and Don dancing", "5ba664cfaf": "Joan and Don close up at a party", "2bdc2c97e7": "Joan and Don out for the evening", "f5e1533e32": "Joan at a restaurant with a little girl", "294a352927": "On the porch", "723c8b4f64": "Joan at a bridal shower", "b2a4ebaa35": "Group photo at the bridal shower", "cde21fe2eb": "Joan at a mountain lookout", "4c597dbc84": "Joan in Korea", "88739956c0": "Joan and Don by a stone hut in Korea", "8249d80e45": "Joan by a fountain and pond", "5236ea3123": "Joan and Don at a candlelit dinner", "60466208d5": "Outside ShowBiz Pizza", "20a6763ee9": "Joan laughing in a lounge chair", "4f49c4b813": "Joan in the vegetable garden", "8fd7658b30": "Studio portrait", "a6830ec61b": "Party hats on a cruise", "194eb23d12": "Joan in a red coat in an old timbered room", "3abc6b49d4": "Joan on a street in England", "1bde63a0d9": "Joan by a Roman statue in England", "ad6aa2ec95": "Joan relaxing in the backyard", "dc081060eb": "Joan and Don dancing, oval print", "441b308d06": "Joan and Don", "4a8681e3a2": "Joan at the Mirage in Las Vegas", "b2c7a6eaba": "Joan at the slot machines in Las Vegas", "67e7c71954": "Opening gifts at Christmas", "1165bc4109": "Joan and Don with a bride", "c70a17d343": "Joan and Don at a wedding, holding hands", "206747f729": "Joan and Don dancing", "06a6aa4ab6": "Joan and Don with a pirate", "4cb2469c4a": "Sombreros", "372ee56512": "Pedal boat", "6d301bc53e": "Joan at the beach", "d4269384eb": "Together in the kitchen", "8b2f9a9711": "Joan bundled up in purple", "91d4a08cfc": "Joan shopping in Cancun", "ab2a5e804a": "Resting in Cancun", "28092cc549": "Joan talking on the lawn", "5fb4b7098d": "The garden in bloom", "8179577d14": "The greenhouse", "c72fb0e33f": "Family in the garden", "fca57dba59": "On deck in Hawaii", "89ef66634e": "Renaissance cruise, Hawaii", "7816597936": "Joan and Don with a cake at the ship's dinner table", "2521e04613": "Joan on a ship's deck in Hawaii", "4b1c38db71": "Joan on a sightseeing boat, probably Hawaii", "6ea637216f": "Joan among the trees in Hawaii", "d992ad4739": "Joan and Don above a pond in Hawaii", "27353e1cb5": "Joan and Don waving goodbye with a grandson", "b53bff2df5": "Family under the umbrella", "739515f207": "Joan and Don in Tauranga, New Zealand", "fde4f34eee": "Formal portrait of Joan and Don on a blue background", "442e49afc9": "Joan and Don by a hill town", "66dca206d1": "Don taking a photo beside La Mirabelle", "311bcc51e4": "Farewell dinner aboard La Mirabelle", "5fca6bcfbf": "Joan and Don at the farewell dinner", "c9243f0cd4": "Joan and Don at the table, farewell dinner", "3d8856e3e0": "Joan and Don by a grand staircase backdrop", "f6bb29006a": "Joan and Don with family, Thanksgiving 2003", "ef3002c7c1": "A birthday with the family", "8c7bf5f909": "Joan and Don at the fireplace", "02c6655a69": "Joan cooking on Thanksgiving", "40a5144379": "Joan in pearls at the table", "44dd791fad": "Cutting the anniversary cake", "b15fa22f74": "Anniversary cake", "22ee11d06c": "Studio portrait of Joan and Don with a young woman", "c7f3efae0b": "Joan and Don at the Great Wall", "5373d6f590": "Joan and Don by a bronze lion in China", "239b70944a": "Joan and Don by a red gate in China", "cc846958c1": "Joan and Don at the Shibaozhai pagoda, China", "42a4011836": "Joan and Don in a rickshaw in China", "e444381736": "Joan and Don at the Merlion, Singapore", "d6ea55f4a8": "B'nai mitzvah", "8a3b1e7cce": "B'nai mitzvah", "82a43b79cb": "Family by the white fence", "fdeba2c5dc": "Joan on a jeep", "eaa5e76f03": "At the ice cream parlor", "1edb8b4a2c": "Joan in a ship's cabin", "93e6882516": "Graduation in Washington, DC", "a389d79f06": "Graduation", "1b9a873961": "Graduation", "86bbd6d4a6": "Graduation", "afd42e47bc": "Graduation", "9c61d227e7": "Joan and Don with a granddaughter", "bd2794e792": "Family Christmas", "e191107671": "Joan and Don at Christmas", "b557bb9a61": "Thanksgiving turkey hat", "96a49b59c7": "Camel ride in Egypt", "beb85d1044": "\"Our Heroes!\" Lucerne, Switzerland", "5f42a14506": "Joan at the slot machines", "d0e94b7a26": "New Year's Eve", "340d7c289f": "Dancing at a family wedding", "94f4229f9c": "A family wedding on the water", "3a1e1fc107": "A family wedding", "573d750200": "At a party, with a corsage", "7ef2091826": "85th birthday cake", "71925355e2": "85th birthday", "63182109c1": "Meeting a newborn", "1e9a4300b3": "At church", "1dd4787c30": "Christmas Eve with a newborn", "4faf2204d2": "Party glasses", "2a58b0e9ae": "Joan and Don with a baby", "bc9a988d51": "Christmas dinner", "2fd754b5ba": "Under the tent", "a914f35516": "By the Christmas tree with the dog", "2268d50e6a": "A family celebration", "ef3265f8fa": "Selfie with Joan at a family celebration", "c35edfd133": "Christmas dinner", "2c2c549b54": "Baby shower", "e71cc5807c": "Mother's Day on the deck", "68c179e229": "Sharing a plate", "dfa9e0278f": "Holding a baby", "c501a72ece": "Joan and Don with a baby by the fireplace", "507ac2d669": "Family around the red sofa", "3b9713410a": "Joan and Don at home", "9a76683107": "With a little one on the deck", "0b0f9c0158": "Joan and Don with a great-grandchild", "92251c8a90": "Easter with the great-grandchildren", "08a8eb6f6f": "Meeting a baby at Thanksgiving", "9b7a78e9ae": "Baseball caps in the hallway", "1303887e0b": "Joan with a paper flower", "6cd4d7c330": "Coloring together", "d21d0a460d": "Crab party with the family"};
+  var SIZE = {"a869d2edaa": [720, 1000], "c779dfaf99": [632, 1000], "1b1342468c": [727, 1000], "6062e780bb": [724, 1000], "769a498eb5": [722, 1000], "2a15861acf": [1000, 583], "20d9423155": [1000, 369], "894abb8279": [1000, 470], "b0e1e86c68": [1000, 725], "c11d920e3f": [941, 1000], "35421c0785": [737, 895], "6dc7e2aee8": [987, 906], "2c189d0a3d": [667, 1000], "4a576bf4c9": [855, 634], "0dac0e3bed": [864, 636], "33cdbaa827": [1000, 992], "a4c9d9d948": [739, 1000], "bf9eda17da": [932, 1000], "10e09d98c8": [708, 1000], "51cdacbfe5": [755, 1000], "5344b78f51": [1000, 784], "1545511746": [791, 1000], "80f4b05064": [1000, 759], "cae95cd864": [794, 1000], "085b69f07b": [710, 1000], "46bd11d15b": [791, 1000], "6a18621ed6": [791, 1000], "573faeb7cc": [1000, 791], "ae8ca9c711": [1000, 788], "a475b89594": [792, 1000], "fe26048599": [1000, 788], "e111af4b18": [788, 1000], "0fb00b13f4": [810, 1000], "125dcf0211": [1000, 800], "6c6eb25a63": [791, 1000], "fe19b6baf4": [514, 1000], "0d1506a751": [791, 1000], "86f9a6fd2a": [1000, 789], "af9e99fb6f": [1000, 788], "9138e18b42": [1000, 788], "0e6a2ba311": [1000, 791], "cd2d3a4857": [789, 1000], "ef6f1b5986": [790, 1000], "57bc7cbcaa": [787, 1000], "2c4985c172": [789, 1000], "9da62012b1": [860, 628], "c1ca6831a1": [1000, 616], "09ba4c6b15": [852, 628], "2701ac4de1": [998, 1000], "3e2e018c21": [1000, 828], "b46c2371e5": [1000, 690], "5b92f1979c": [1000, 788], "e90626ef47": [1000, 767], "ddb77971fa": [980, 1000], "215eb201ca": [1000, 754], "785f274c1d": [1000, 792], "10c22031fa": [1000, 1000], "e182881c89": [1000, 753], "cce12c9472": [713, 1000], "e935ba53a9": [799, 1000], "61f4e0049d": [1000, 684], "25f853af42": [1000, 672], "6a013f2086": [934, 763], "e4a9550b02": [678, 1000], "0653c6b764": [670, 1000], "678336b0cb": [1000, 654], "b3abe261d9": [671, 1000], "4bd4cce5f2": [1000, 703], "27667e07cd": [959, 1000], "5ee6dda5cf": [1000, 670], "9e07caa77b": [1000, 663], "3c9e1818b3": [710, 1000], "f16bbaefde": [737, 1000], "c33841c118": [1000, 643], "00369c36d3": [1000, 653], "09c6874b11": [1000, 770], "b85216beda": [1000, 937], "7791e37faa": [1000, 669], "43b69644a3": [1000, 661], "30f5c6bf14": [1000, 690], "ab39dcb094": [711, 1000], "f76b64fbdb": [1000, 716], "cc83fd3150": [941, 634], "79c7063d11": [678, 1000], "5ba664cfaf": [1000, 716], "2bdc2c97e7": [1000, 685], "f5e1533e32": [1000, 750], "294a352927": [687, 1000], "751853ad7a": [701, 1000], "723c8b4f64": [1000, 709], "b2a4ebaa35": [820, 1000], "c19a257964": [1000, 713], "7feddd1b2a": [1000, 705], "cde21fe2eb": [703, 1000], "4c597dbc84": [705, 1000], "88739956c0": [1000, 718], "8249d80e45": [1000, 692], "5236ea3123": [1000, 719], "e661291a17": [1000, 693], "ef23ed33ea": [1000, 707], "60466208d5": [734, 1000], "20a6763ee9": [708, 1000], "4f49c4b813": [1000, 716], "143083dd6c": [1000, 719], "a02576b6a3": [715, 1000], "5c4a80ff9b": [1000, 668], "8fd7658b30": [701, 1000], "a6830ec61b": [1000, 725], "3035839de1": [1000, 791], "3c7e81fa72": [725, 1000], "202e488d63": [1000, 680], "194eb23d12": [1000, 704], "3abc6b49d4": [1000, 710], "1bde63a0d9": [1000, 716], "ad6aa2ec95": [1000, 683], "dc081060eb": [703, 1000], "481aad008f": [1000, 705], "441b308d06": [1000, 702], "4a8681e3a2": [1000, 722], "b2c7a6eaba": [1000, 703], "67e7c71954": [1000, 666], "1165bc4109": [1000, 702], "c70a17d343": [748, 1000], "206747f729": [1000, 984], "06a6aa4ab6": [1000, 667], "4cb2469c4a": [1000, 697], "372ee56512": [1000, 666], "6d301bc53e": [1000, 630], "d4269384eb": [1000, 925], "598eb5e48d": [1000, 821], "8b2f9a9711": [716, 1000], "91d4a08cfc": [1000, 713], "ab2a5e804a": [1000, 729], "28092cc549": [1000, 678], "5fb4b7098d": [1000, 720], "8179577d14": [1000, 714], "c72fb0e33f": [1000, 553], "fca57dba59": [672, 1000], "89ef66634e": [1000, 670], "7816597936": [1000, 702], "f23fa443a7": [1000, 699], "2521e04613": [1000, 675], "4b1c38db71": [1000, 708], "6ea637216f": [675, 1000], "d992ad4739": [1000, 691], "27353e1cb5": [1000, 664], "b53bff2df5": [1000, 706], "739515f207": [1000, 694], "fde4f34eee": [800, 1000], "442e49afc9": [713, 1000], "66dca206d1": [1000, 657], "311bcc51e4": [1000, 400], "5fca6bcfbf": [1000, 667], "c9243f0cd4": [1000, 678], "3d8856e3e0": [802, 1000], "f6bb29006a": [1000, 681], "ef3002c7c1": [1000, 681], "8c7bf5f909": [676, 1000], "ececc70c28": [678, 1000], "afa72d7e24": [1000, 682], "02c6655a69": [1000, 670], "40a5144379": [1000, 663], "b808157b38": [1000, 675], "44dd791fad": [1000, 811], "b15fa22f74": [744, 1000], "4f0f877ce2": [1000, 679], "39915fae85": [1000, 672], "22ee11d06c": [715, 1000], "c7f3efae0b": [677, 1000], "5373d6f590": [1000, 688], "239b70944a": [1000, 704], "cc846958c1": [684, 1000], "42a4011836": [1000, 693], "e444381736": [1000, 671], "d6ea55f4a8": [1000, 782], "8a3b1e7cce": [1000, 796], "82a43b79cb": [1000, 686], "fdeba2c5dc": [771, 1000], "eaa5e76f03": [1000, 748], "1edb8b4a2c": [1000, 680], "93e6882516": [1000, 747], "a389d79f06": [720, 540], "1b9a873961": [960, 720], "86bbd6d4a6": [1000, 750], "afd42e47bc": [528, 726], "9c61d227e7": [790, 684], "bd2794e792": [1000, 750], "e191107671": [750, 1000], "b557bb9a61": [747, 1000], "96a49b59c7": [800, 1000], "beb85d1044": [767, 1000], "744a4ff780": [1000, 667], "0e12023dd3": [800, 533], "5f42a14506": [750, 1000], "d0e94b7a26": [800, 367], "340d7c289f": [727, 1000], "94f4229f9c": [1000, 667], "3a1e1fc107": [1000, 667], "573d750200": [800, 600], "7ef2091826": [750, 1000], "71925355e2": [600, 800], "63182109c1": [600, 800], "1e9a4300b3": [750, 1000], "1dd4787c30": [600, 800], "4faf2204d2": [1000, 708], "2a58b0e9ae": [800, 600], "bc9a988d51": [1000, 750], "2fd754b5ba": [750, 1000], "f36b5802d5": [1000, 680], "782bbc39a2": [1000, 680], "822532cf15": [1000, 681], "e6abd45d72": [1000, 680], "5959578547": [1000, 680], "a914f35516": [1000, 750], "2268d50e6a": [1000, 750], "ef3265f8fa": [1000, 750], "c35edfd133": [1000, 750], "2c2c549b54": [750, 1000], "e71cc5807c": [664, 1000], "68c179e229": [750, 1000], "dfa9e0278f": [750, 1000], "c501a72ece": [800, 578], "507ac2d669": [750, 1000], "3b9713410a": [1000, 750], "9a76683107": [1000, 750], "0b0f9c0158": [750, 1000], "92251c8a90": [750, 1000], "08a8eb6f6f": [1000, 750], "9b7a78e9ae": [750, 1000], "1303887e0b": [750, 1000], "6cd4d7c330": [750, 1000], "d21d0a460d": [1000, 750]};
+  var FRAMES = ['gold','white','silver','gold2','white2','silver2','gold'];
+  var $ = function(id){ return document.getElementById(id); };
+  var grid = $('grid'), lb = $('lb'), track = $('track');
+  var frames = [], slides = [], now = 0;
+
+  function photo(id, n){
+    var img = document.createElement('img');
+    img.width = SIZE[id][0];
+    img.height = SIZE[id][1];
+    img.alt = ALT[id] || ('Photograph ' + (n + 1) + ' of ' + ORDER.length + ' from the life of Joan Maier');
+    return img;
+  }
+  function src(n){ return 'images/thumb/' + ORDER[n] + '.jpg'; }
+
+  ORDER.forEach(function(id, n){
+    var kind = 'frame ' + FRAMES[n % FRAMES.length];
+    var frame = document.createElement('button');
+    frame.type = 'button';
+    frame.className = kind;
+    frame.style.setProperty('--r', SIZE[id][0] / SIZE[id][1]);
+    var mat = document.createElement('span');
+    mat.className = 'mat';
+    var img = photo(id, n);
+    img.loading = 'lazy';
+    img.src = src(n);
+    mat.appendChild(img);
+    frame.appendChild(mat);
+    frame.addEventListener('click', function(){ open(n); });
+    grid.appendChild(frame);
+    frames.push(frame);
+
+    var slide = document.createElement('div');
+    slide.className = 'slide';
+    var big = document.createElement('div');
+    big.className = kind;
+    var full = photo(id, n);
+    full.style.setProperty('--r', SIZE[id][0] / SIZE[id][1]);
+    full.style.setProperty('--max', SIZE[id][0] + 'px');
+    big.appendChild(full);
+    slide.appendChild(big);
+    track.appendChild(slide);
+    slides.push(full);
+  });
+
+  // Load the photo in view and its neighbours, so the next swipe is ready.
+  function show(n){
+    now = n;
+    for (var k = Math.max(0, n - 2); k <= Math.min(ORDER.length - 1, n + 2); k++)
+      if (!slides[k].getAttribute('src')) slides[k].src = src(k);
+    $('prev').hidden = n === 0;
+    $('next').hidden = n === ORDER.length - 1;
+  }
+  function open(n){
+    lb.classList.add('open');
+    document.documentElement.style.overflow = 'hidden';
+    show(n);
+    track.scrollTo({left: n * track.clientWidth, behavior: 'instant'});
+    $('close').focus({preventScroll: true});
+  }
+  function close(){
+    lb.classList.remove('open');
+    document.documentElement.style.overflow = '';
+    frames[now].focus({preventScroll: true});
+    frames[now].scrollIntoView({block: 'nearest'});
+  }
+  function go(step){
+    var n = now + step;
+    if (n < 0 || n >= ORDER.length) return;
+    show(n);
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    moving = true;
+    track.scrollTo({left: n * track.clientWidth, behavior: still ? 'instant' : 'smooth'});
+    clearTimeout(timer);
+    timer = setTimeout(function(){ moving = false; }, 700);
+  }
+  var moving = false, timer = 0;
+
+  track.addEventListener('scroll', function(){
+    if (moving || !lb.classList.contains('open')) return;
+    var n = Math.round(track.scrollLeft / track.clientWidth);
+    if (n !== now && slides[n]) show(n);
+  }, {passive: true});
+  // Turning the phone changes the slide width: stay on the same photo.
+  new ResizeObserver(function(){
+    if (lb.classList.contains('open')) track.scrollTo({left: now * track.clientWidth, behavior: 'instant'});
+  }).observe(track);
+
+  $('prev').addEventListener('click', function(){ go(-1); });
+  $('next').addEventListener('click', function(){ go(1); });
+  $('close').addEventListener('click', close);
+  track.addEventListener('click', function(e){ if (e.target.className === 'slide') close(); });
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight'){ e.preventDefault(); go(e.key === 'ArrowLeft' ? -1 : 1); }
+    else if (e.key === 'Tab'){
+      var b = [$('prev'), $('next'), $('close')].filter(function(x){ return x.offsetParent; });
+      e.preventDefault();
+      b[(b.indexOf(document.activeElement) + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>
